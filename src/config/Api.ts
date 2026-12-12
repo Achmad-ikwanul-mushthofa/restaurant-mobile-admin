@@ -3,7 +3,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { logoutSession } from "./session";
 
-const API_URL = "http://192.168.18.61:3000/api";
+// Alamat backend diambil dari EXPO_PUBLIC_API_URL (file .env atau saat build EAS).
+// Kalau kosong, memakai backend lokal di jaringan Wi-Fi yang sama.
+const API_URL = (
+  process.env.EXPO_PUBLIC_API_URL || "http://192.168.18.61:3000/api"
+).replace(/\/+$/, "");
 
 export const api = axios.create({
   baseURL: API_URL,
