@@ -7,7 +7,9 @@ import { logoutSession } from "./session";
 // Kalau kosong, memakai backend lokal di jaringan Wi-Fi yang sama.
 const API_URL = (
   process.env.EXPO_PUBLIC_API_URL || "http://192.168.18.61:3000/api"
-).replace(/\/+$/, "");
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 export const api = axios.create({
   baseURL: API_URL,
